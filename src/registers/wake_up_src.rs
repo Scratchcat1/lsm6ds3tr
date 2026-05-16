@@ -1,5 +1,6 @@
 //! Wake up interrupt source register (r).
 
+#[cfg(feature = "read_irq_src")]
 use heapless::Vec;
 
 use crate::{IrqSource, RegisterAddress, RegisterBits};
@@ -32,6 +33,7 @@ impl WakeUpSrc {
         RegisterAddress::WAKE_UP_SRC.address()
     }
 
+    #[cfg(feature = "read_irq_src")]
     pub fn get_irq_sources(&self) -> Vec<IrqSource, 6> {
         let mut v = Vec::new();
         if self.free_fall_event.value() != 0 {

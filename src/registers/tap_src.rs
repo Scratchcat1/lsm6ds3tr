@@ -1,5 +1,6 @@
 //! Tap source register (r).
 
+#[cfg(feature = "read_irq_src")]
 use heapless::Vec;
 
 use crate::{IrqSource, RegisterAddress, RegisterBits};
@@ -36,6 +37,7 @@ impl TapSrc {
         RegisterAddress::TAP_SRC.address()
     }
 
+    #[cfg(feature = "read_irq_src")]
     pub fn get_irq_sources(&self) -> Vec<IrqSource, 6> {
         let mut v: Vec<IrqSource, 6> = Default::default();
         if self.tap_event.value() != 0 {

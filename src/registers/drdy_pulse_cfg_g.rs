@@ -1,7 +1,5 @@
 //! DataReady configuration register (r/w).
 
-#![allow(non_camel_case_types)]
-
 use crate::{RegisterAddress, RegisterBits, RegisterConfig, RegisterValue};
 
 /// DataReady configuration register (r/w).

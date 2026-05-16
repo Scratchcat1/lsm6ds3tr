@@ -8,6 +8,7 @@ pub mod interface;
 pub mod registers;
 mod settings;
 
+#[cfg(feature = "read_irq_src")]
 use heapless::Vec;
 
 use consts::*;
@@ -15,9 +16,10 @@ pub use data::XYZ;
 use interface::Interface;
 pub use registers::{AccelSampleRate, AccelScale, InactivityGyroMode};
 use registers::{
-    Ctrl3C, GyroSampleRate, GyroScale, RegisterAddress, RegisterBits, RegisterConfig,
-    RegisterValue, TapSrc, WakeUpSrc,
+    Ctrl3C, GyroSampleRate, GyroScale, RegisterAddress, RegisterBits, RegisterConfig, RegisterValue,
 };
+#[cfg(feature = "read_irq_src")]
+use registers::{TapSrc, WakeUpSrc};
 pub use settings::{
     irq::{InterruptRoute, TapIrqSettings, TapRecognitionMode},
     AccelSettings, GyroSettings, IrqSettings, LsmSettings,
@@ -160,6 +162,7 @@ where
         Ok(temp as f32 / TEMP_SCALE + TEMP_BIAS)
     }
 
+    #[cfg(feature = "read_irq_src")]
     /// Returns last interrupt sources
     pub async fn read_interrupt_sources(&mut self) -> Result<Vec<IrqSource, 2>, I::Error> {
         let mut wake_up_src = WakeUpSrc::default();
